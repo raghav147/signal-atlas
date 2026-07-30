@@ -4,11 +4,11 @@ import "./globals.css";
 export const dynamic = "force-static";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://signal-atlas-research.raghavpsharma.chatgpt.site").replace(/\/$/, "");
-const description = "A disciplined workspace for stock research, model portfolios, performance tracking, and visible risk.";
+const description = "Daily market-leader analysis, disciplined stock research, paper portfolios, and visible risk—without chasing the tape.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
-  title: "Signal Atlas — Stock Research & Paper Portfolios",
+  title: "Signal Atlas — Daily Market Leaders & Stock Research",
   description,
   icons: { icon: `${siteUrl}/favicon.svg`, shortcut: `${siteUrl}/favicon.svg` },
   openGraph: {
@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     description,
     type: "website",
     url: siteUrl,
-    images: [{ url: `${siteUrl}/og.png`, width: 1200, height: 630, alt: "Signal Atlas — Research. Test. Allocate." }],
+    images: [{ url: `${siteUrl}/og-v2.png`, width: 1200, height: 630, alt: "Signal Atlas — Today's winners, without chasing." }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Signal Atlas",
     description,
-    images: [`${siteUrl}/og.png`],
+    images: [`${siteUrl}/og-v2.png`],
   },
 };
 

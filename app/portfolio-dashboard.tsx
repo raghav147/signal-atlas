@@ -50,6 +50,73 @@ const stocks = [
   { ticker: "INO", name: "Inovio Pharmaceuticals", score: 7.9, move: -11.0, strategy: 0, hold: -84.7, risk: "Extreme", status: "Research only" },
 ];
 
+const todayLeaders = [
+  {
+    rank: 1,
+    ticker: "NCRA",
+    name: "Nocera",
+    price: "$3.12",
+    change: 118.18,
+    dollarMove: "+$1.69",
+    setup: "Acquisition headline",
+    analysis: "A QMAX Technology acquisition announcement drove exceptional volume. A 1-for-30 reverse split took effect July 7, so the reduced float can amplify both gains and reversals.",
+    verdict: "Do not chase",
+  },
+  {
+    rank: 2,
+    ticker: "DFNS",
+    name: "T3 Defense",
+    price: "$50.22",
+    change: 109.25,
+    dollarMove: "+$26.22",
+    setup: "Post-split float event",
+    analysis: "A 1-for-125 reverse split took effect July 20. The split changes the share count and quoted price—not the business value—and can create an unusually thin trading float.",
+    verdict: "Avoid / observe",
+  },
+  {
+    rank: 3,
+    ticker: "SPRC",
+    name: "SciSparc",
+    price: "$9.09",
+    change: 70.54,
+    dollarMove: "+$3.76",
+    setup: "Clinical-stage momentum",
+    analysis: "Its subsidiary recently initiated a Phase IIb Tourette syndrome trial site. No new same-day operating disclosure was verified at the close, making the move harder to underwrite.",
+    verdict: "Research only",
+  },
+  {
+    rank: 4,
+    ticker: "AMIX",
+    name: "Autonomix Medical",
+    price: "$4.57",
+    change: 66.18,
+    dollarMove: "+$1.82",
+    setup: "Pre-revenue medical device",
+    analysis: "Patent and preclinical progress support the story, but the latest annual filing described a pre-revenue company with cash expected to last into—but not beyond—Q3 2026.",
+    verdict: "Financing risk",
+  },
+  {
+    rank: 5,
+    ticker: "GSUN",
+    name: "Golden Sun Health Technology",
+    price: "$0.3232",
+    change: 65.74,
+    dollarMove: "+$0.1282",
+    setup: "Sub-dollar volatility",
+    analysis: "The percentage move is large, but the stock finished below $1. It fails Signal Atlas price-quality rules and carries severe liquidity, listing and reversal risk.",
+    verdict: "Fails screen",
+  },
+];
+
+const dailySources = [
+  ["Nasdaq market movers", "https://www.nasdaq.com/market-activity/most-active"],
+  ["AP closing-market recap", "https://apnews.com/article/wall-street-stocks-dow-nasdaq-a483060a0aa9c24c50f589b0b7713497"],
+  ["NCRA reverse-split filing", "https://www.sec.gov/Archives/edgar/data/1756180/000168316826005361/nocera_8k.htm"],
+  ["DFNS reverse-split filing", "https://www.sec.gov/Archives/edgar/data/1787518/000121390026078551/ea0298224-8k_t3defense.htm"],
+  ["SPRC trial disclosure", "https://www.sec.gov/Archives/edgar/data/1611746/000121390026078316/ea029809502ex99-1.htm"],
+  ["AMIX annual filing", "https://www.sec.gov/Archives/edgar/data/1617867/000143774926018573/amix20260331_10k.htm"],
+];
+
 const inoSources = [
   ["Q1 2026 SEC filing", "https://www.sec.gov/Archives/edgar/data/1055726/000105572626000018/ino-20260331.htm"],
   ["INO-3107 Phase 1/2 study", "https://pubmed.ncbi.nlm.nih.gov/39939590/"],
@@ -84,36 +151,93 @@ export default function PortfolioDashboard() {
           <span>Signal Atlas</span>
         </a>
         <nav aria-label="Primary navigation">
+          <a href="#today">Today&apos;s leaders</a>
           <a href="#portfolios">Portfolios</a>
           <a href="#research">Research</a>
           <a href="#ino">INO dossier</a>
         </nav>
-        <span className="asof"><i /> Data through Jul 27, 2026</span>
+        <span className="asof"><i /> Close · Jul 29, 2026</span>
       </header>
 
       <section className="hero" id="top">
         <div className="hero-copy">
-          <span className="eyebrow">Independent research workspace</span>
-          <h1>From stock study<br />to portfolio <em>discipline.</em></h1>
-          <p>Track every thesis, compare model signals, and turn research into paper portfolios—with risk visible before return.</p>
+          <span className="eyebrow">Daily tape / closing edition</span>
+          <h1>Today&apos;s winners,<br />without <em>chasing.</em></h1>
+          <p>See which stocks gained the most, what likely drove the move, and whether liquidity, filings and float quality support a second look.</p>
           <div className="hero-actions">
-            <a className="button primary" href="#portfolios">Explore portfolios <span>↘</span></a>
-            <a className="button ghost" href="#ino">Read the INO thesis</a>
+            <a className="button primary" href="#today">Analyze the leaders <span>↘</span></a>
+            <a className="button ghost" href="#portfolios">Explore portfolios</a>
           </div>
         </div>
-        <div className="signal-card" aria-label="Latest screen summary">
-          <div className="signal-card-head"><span>Latest screen</span><b>Jul 27</b></div>
-          <div className="signal-rank"><span>01</span><strong>RTX</strong><div><b>85.1</b><small>signal score</small></div></div>
+        <div className="signal-card" aria-label="Top market gainer summary">
+          <div className="signal-card-head"><span>Raw market leader</span><b>Jul 29 close</b></div>
+          <div className="signal-rank"><span>01</span><strong>NCRA</strong><div><b>+118%</b><small>one-day move</small></div></div>
           <div className="spark" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /><span /><span /></div>
-          <div className="signal-foot"><span><small>5D move</small><b className="positive">+12.3%</b></span><span><small>20D move</small><b className="positive">+16.2%</b></span><span><small>3Y model</small><b className="positive">+46.1%</b></span></div>
+          <div className="signal-foot"><span><small>Close</small><b>$3.12</b></span><span><small>Share volume</small><b>124.6M</b></span><span><small>Decision</small><b className="warning">Do not chase</b></span></div>
         </div>
       </section>
 
       <section className="metric-strip" aria-label="Research statistics">
-        <div><span>52</span><p>stocks backtested</p></div>
-        <div><span>5</span><p>current signals</p></div>
-        <div><span>3,319</span><p>historical trades</p></div>
-        <div><span>0</span><p>same-day round trips</p></div>
+        <div><span>5</span><p>raw leaders analyzed</p></div>
+        <div><span>4</span><p>moves above 65%</p></div>
+        <div><span>1</span><p>liquid benchmark</p></div>
+        <div><span>0</span><p>chase signals</p></div>
+      </section>
+
+      <section className="today-section" id="today">
+        <div className="section-heading today-heading">
+          <div><span className="eyebrow">Market leaders / July 29 close</span><h2>Big gains. Unequal quality.</h2></div>
+          <p>Nasdaq&apos;s percentage leaderboard was dominated by speculative, event-driven stocks even as the S&amp;P 500 fell 1.5% and the Nasdaq Composite lost 1.7%.</p>
+        </div>
+
+        <div className="market-context" aria-label="July 29 market performance">
+          <div><small>S&amp;P 500</small><strong className="negative">−1.5%</strong></div>
+          <div><small>Dow</small><strong className="negative">−2.2%</strong></div>
+          <div><small>Nasdaq</small><strong className="negative">−1.7%</strong></div>
+          <div><small>Russell 2000</small><strong className="negative">−1.6%</strong></div>
+          <div><small>Brent crude</small><strong className="positive">+7.3%</strong></div>
+        </div>
+
+        <div className="leader-grid">
+          {todayLeaders.map((leader) => (
+            <article className="leader-card" key={leader.ticker}>
+              <div className="leader-rank"><span>0{leader.rank}</span><span className="extreme-tag">Extreme risk</span></div>
+              <div className="leader-quote"><div><strong>{leader.ticker}</strong><small>{leader.name}</small></div><div><b>{pct(leader.change)}</b><small>{leader.price} · {leader.dollarMove}</small></div></div>
+              <span className="setup-label">{leader.setup}</span>
+              <p>{leader.analysis}</p>
+              <div className="leader-foot"><span>Hindsight: $1,000 gained</span><b>${Math.round(leader.change * 10).toLocaleString()}</b></div>
+              <div className="verdict">Signal Atlas view <strong>{leader.verdict}</strong></div>
+            </article>
+          ))}
+        </div>
+
+        <p className="hindsight-note">The $1,000 figures assume a perfect prior-close purchase and closing sale, allow fractional shares, and exclude spreads, slippage, fees and taxes. They describe what happened—not what was knowable in advance.</p>
+
+        <div className="quality-panel">
+          <div className="quality-copy">
+            <span className="card-kicker">Liquidity-adjusted leader</span>
+            <h3>ADBE was the cleaner signal.</h3>
+            <p>Adobe gained 5.72% to $263.43, the strongest move in Nasdaq&apos;s Nasdaq-100 table. The return was far smaller than the micro-cap spikes, but the price, scale and institutional liquidity make it more suitable for follow-through research.</p>
+          </div>
+          <div className="quality-quote"><span>ADBE</span><strong>+5.72%</strong><small>$263.43 close</small></div>
+          <div className="quality-rules">
+            <span>Research next</span>
+            <ul><li>Identify and verify the earnings or news catalyst.</li><li>Compare volume with its 20-day average.</li><li>Wait for a pullback or stable close; never buy only because it led today.</li></ul>
+          </div>
+        </div>
+
+        <div className="decision-rules">
+          <div><span className="card-kicker">Next-session discipline</span><h3>A leaderboard is a research queue—not an order ticket.</h3></div>
+          <ol>
+            <li><b>Verify</b><span>Require an SEC filing or first-party release for the catalyst.</span></li>
+            <li><b>Filter</b><span>Reject sub-$2 stocks, recent reverse splits and unquantified dilution.</span></li>
+            <li><b>Wait</b><span>Observe at least one full session after any move above 40%.</span></li>
+            <li><b>Control</b><span>Cash only, no same-day round trips and no automated orders.</span></li>
+          </ol>
+        </div>
+
+        <div className="source-row daily-source-row"><span>Sources &amp; filings</span>{dailySources.map(([label, href]) => <a href={href} target="_blank" rel="noreferrer" key={label}>{label} ↗</a>)}</div>
+        <p className="data-stamp">Nasdaq snapshot: Jul 29, 2026, 10:50 PM ET. Nasdaq-100 table: 4:00 PM ET. Prices may include late updates in the raw market-movers feed.</p>
       </section>
 
       <section className="section" id="portfolios">

@@ -11,7 +11,7 @@
     "name": "rolldown-runtime"
   },
   "app/portfolio-dashboard.tsx": {
-    "file": "assets/portfolio-dashboard-3YlJlsS0.js",
+    "file": "assets/portfolio-dashboard-Bp02VXWg.js",
     "name": "portfolio-dashboard",
     "src": "app/portfolio-dashboard.tsx",
     "isDynamicEntry": true,
@@ -21,7 +21,7 @@
     ]
   },
   "node_modules/.pnpm/vinext@0.0.50_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild@0.28._6558342ba0b940cbd621b36b626ca262/node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "assets/layout-segment-context-CCmR6eAh.js",
+    "file": "assets/layout-segment-context-la7DwhQ_.js",
     "name": "layout-segment-context",
     "src": "node_modules/.pnpm/vinext@0.0.50_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild@0.28._6558342ba0b940cbd621b36b626ca262/node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -32,7 +32,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "assets/index-BLKIAsZB.js",
+    "file": "assets/index-p6liyvf3.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
