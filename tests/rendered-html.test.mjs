@@ -23,21 +23,24 @@ test("server-renders the completed Signal Atlas site", async () => {
   assert.match(html, /Three ways to frame the research/);
   assert.match(html, /INO-3107 FDA decision/);
   assert.match(html, /Research and paper-trading only/);
-  assert.match(html, /property="og:image" content="http:\/\/localhost(?::3000)?\/og\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/signal-atlas-research\.raghavpsharma\.chatgpt\.site\/og\.png"/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/);
 });
 
 test("ships product metadata, interactions, and social preview", async () => {
-  const [page, layout, packageJson] = await Promise.all([
+  const [page, dashboard, layout, packageJson] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/portfolio-dashboard.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
     access(new URL("../public/og.png", import.meta.url)),
   ]);
-  assert.match(page, /useState\("signal"\)/);
-  assert.match(page, /setPortfolioKey/);
-  assert.match(page, /setStockFilter/);
+  assert.match(page, /dynamic = "force-static"/);
+  assert.match(dashboard, /useState\("signal"\)/);
+  assert.match(dashboard, /setPortfolioKey/);
+  assert.match(dashboard, /setStockFilter/);
   assert.match(layout, /Signal Atlas — Stock Research & Paper Portfolios/);
   assert.match(layout, /summary_large_image/);
+  assert.match(layout, /NEXT_PUBLIC_SITE_URL/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 });
